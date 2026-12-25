@@ -52,14 +52,13 @@ class DistrictController extends Controller
 
     public function restore(int $id)
     {
-    $district = District::withTrashed()->findOrFail($id);
+        $district = District::onlyTrashed()->findOrFail($id);
 
-    abort_if(! $district->trashed(), 409, 'District is not deleted.');
-    abort_if(! $district->city, 409, 'City is deleted.');
+        abort_if(! $district->city, 409, 'City is deleted.');
 
-    $district->restore();
-    $district->load('city');
+        $district->restore();
+        $district->load('city');
 
-    return new DistrictResource($district);
+        return new DistrictResource($district);
     }
 }
